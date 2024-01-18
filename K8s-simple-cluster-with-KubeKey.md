@@ -66,3 +66,12 @@ NAME                        TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    
 dashboard-metrics-scraper   ClusterIP   10.233.24.3    <none>        8000/TCP   11s
 kubernetes-dashboard        ClusterIP   10.233.15.84   <none>        443/TCP    11s
 ```
+
+[Access to dashboard](https://github.com/kubernetes/dashboard/blob/master/docs/user/accessing-dashboard/README.md#login-not-available)
+* http://<ip>:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/#/login
+
+
+Get token
+```
+sudo kubectl -n kubernetes-dashboard describe secret $(kubectl -n kubernetes-dashboard get secret | grep admin-user | awk '{print $1}')
+```
