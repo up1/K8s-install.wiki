@@ -28,7 +28,7 @@ chmod u+x kk
 sudo cp kk /usr/local/bin
 ```
 
-## 3. Create a cluster with master node
+## 3. Create a cluster with single node (Master and Worker)
 ```
 sudo kk create cluster
 sudo kk create cluster --with-kubernetes v1.25.3 --container-manager containerd
