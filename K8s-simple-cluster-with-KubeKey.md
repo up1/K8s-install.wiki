@@ -1,0 +1,58 @@
+# K8s simple cluster with KubeKey
+
+## 1. Install Docker
+```
+sudo apt-get install apt-transport-https ca-certificates curl software-properties-common -y
+
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu  $(lsb_release -cs)  stable"
+
+sudo apt-get update
+
+sudo apt-get install docker-ce -y
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+newgrp docker
+```
+
+## 2. Install KK (KubeKey) :: check [software requirements](https://github.com/kubesphere/kubekey#requirements-and-recommendations)
+```
+sudo apt-get install conntrack -y
+apt install socat -y
+apt install ipset -y
+apt install ipvsadm -y
+
+curl -sfL https://get-kk.kubesphere.io | VERSION=v3.0.13 sh -
+chmod u+x kk
+sudo cp kk /usr/local/bin
+```
+
+## 3. Create a cluster with master node
+```
+sudo kk create cluster
+```
+
+### Check the status of the cluster
+Get all nodes
+```
+kubectl get nodes 
+
+NAME        STATUS   ROLES                         AGE   VERSION
+master-01   Ready    control-plane,master,worker   27s   v1.23.10
+```
+
+Get all pods
+```
+kubectl get pod -A
+
+NAMESPACE     NAME                                       READY   STATUS    RESTARTS   AGE
+kube-system   calico-kube-controllers-74dbdc644f-m96r6   1/1     Running   0          21s
+kube-system   calico-node-cvp6x                          1/1     Running   0          22s
+kube-system   coredns-b7c47bcdc-fg6b6                    1/1     Running   0          21s
+kube-system   coredns-b7c47bcdc-pph28                    1/1     Running   0          21s
+kube-system   kube-apiserver-master-01                   1/1     Running   0          32s
+kube-system   kube-controller-manager-master-01          1/1     Running   0          36s
+kube-system   kube-proxy-lfnqc                           1/1     Running   0          22s
+kube-system   kube-scheduler-master-01                   1/1     Running   0          32s
+```
