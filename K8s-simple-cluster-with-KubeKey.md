@@ -56,3 +56,12 @@ kube-system   kube-controller-manager-master-01          1/1     Running   0    
 kube-system   kube-proxy-lfnqc                           1/1     Running   0          22s
 kube-system   kube-scheduler-master-01                   1/1     Running   0          32s
 ```
+### Install [dashboard](https://github.com/kubernetes/dashboard)
+```
+sudo kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml
+
+sudo kubectl get svc -n kubernetes-dashboard
+NAME                        TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+dashboard-metrics-scraper   ClusterIP   10.233.24.3    <none>        8000/TCP   11s
+kubernetes-dashboard        ClusterIP   10.233.15.84   <none>        443/TCP    11s
+```
