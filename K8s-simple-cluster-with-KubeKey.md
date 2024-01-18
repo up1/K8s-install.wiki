@@ -75,3 +75,9 @@ Get token
 ```
 sudo kubectl -n kubernetes-dashboard describe secret $(kubectl -n kubernetes-dashboard get secret | grep admin-user | awk '{print $1}')
 ```
+
+## 4. Create 3 nodes
+```
+kk create config
+kk create cluster -f config-sample.yaml
+```
