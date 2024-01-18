@@ -77,7 +77,75 @@ sudo kubectl -n kubernetes-dashboard describe secret $(kubectl -n kubernetes-das
 ```
 
 ## 4. Create 3 nodes
+
+```
+ssh-copy-id <ip node 1>
+ssh-copy-id <ip node 2>
+ssh-copy-id <ip node 3>
+```
+
+Create cluster
 ```
 kk create config
 kk create cluster -f config-sample.yaml
+```
+
+Edit file `config-sample.yaml`
+```
+
+apiVersion: kubekey.kubesphere.io/v1alpha2
+kind: Cluster
+metadata:
+  name: sample
+spec:
+  hosts:
+  - {name: master1, address: 68.183.191.5, internalAddress: 10.104.0.2, user: root}
+  - {name: worker1, address: 157.230.241.117, internalAddress: 10.104.0.3, user: root}
+  - {name: worker2, address: 139.59.99.73, internalAddress: 10.104.0.4, user: root}
+  roleGroups:
+    etcd:
+    - master1
+    control-plane: 
+    - master1
+    worker:
+    - worker1
+    - worker2
+  controlPlaneEndpoint:
+    ## Internal loadbalancer for apiservers 
+    # internalLoadbalancer: haproxy
+
+    domain: lb.kubesphere.local
+    address: ""
+    port: 6443
+  kubernetes:
+    version: v1.23.10
+    clusterName: cluster.local
+    autoRenewCerts: true
+    containerManager: docker
+  etcd:
+    type: kubekey
+  network:
+    plugin: calico
+    kubePodsCIDR: 10.233.64.0/18
+    kubeServiceCIDR: 10.233.0.0/18
+    ## multus support. https://github.com/k8snetworkplumbingwg/multus-cni
+    multusCNI:
+      enabled: false
+  registry:
+    privateRegistry: ""
+    namespaceOverride: ""
+    registryMirrors: []
+    insecureRegistries: []
+  addons: []
+
+
+
+```
+
+
+Check nodes in cluster
+```
+kubectl get node
+
+
 ```
