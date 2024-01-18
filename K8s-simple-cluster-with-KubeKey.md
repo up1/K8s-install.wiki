@@ -31,6 +31,7 @@ sudo cp kk /usr/local/bin
 ## 3. Create a cluster with master node
 ```
 sudo kk create cluster
+sudo kk create cluster --with-kubernetes v1.25.3 --container-manager containerd
 ```
 
 ### Check the status of the cluster
