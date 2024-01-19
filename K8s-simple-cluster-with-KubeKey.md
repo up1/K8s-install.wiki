@@ -51,6 +51,11 @@ sudo systemctl status containerd
 
 // Create cluster with containerd
 sudo kk create cluster --with-kubernetes v1.25.3 --container-manager containerd
+
+// Check node
+kubectl get node -o wide
+NAME   STATUS   ROLES                  AGE   VERSION   INTERNAL-IP      EXTERNAL-IP   OS-IMAGE       KERNEL-VERSION    CONTAINER-RUNTIME
+demo   Ready    control-plane,worker   62s   v1.25.3   165.22.248.113   <none>        Ubuntu 23.10   6.5.0-9-generic   containerd://1.6.2
 ```
 
 ### Check the status of the cluster
