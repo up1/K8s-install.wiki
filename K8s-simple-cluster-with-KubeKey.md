@@ -146,6 +146,9 @@ spec:
 Check nodes in cluster
 ```
 kubectl get node
+```
 
-
+Delete cluster
+```
+kk delete cluster -f config-sample.yaml
 ```
