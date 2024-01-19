@@ -1,4 +1,4 @@
-# K8s simple cluster with KubeKey
+# K8s simple cluster with [KubeKey](https://github.com/kubesphere/kubekey/)
 
 ## 1. Install Docker
 ```
