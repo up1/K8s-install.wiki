@@ -34,6 +34,22 @@ kk version --show-supported-k8s
 ## 3. Create a cluster with single node (Master and Worker)
 ```
 sudo kk create cluster
+```
+
+## Container runtime with [containerd](https://github.com/containerd/containerd)
+```
+// download the latest version of containerd
+wget https://github.com/containerd/containerd/releases/download/v1.7.12/containerd-1.7.12-linux-amd64.tar.gz
+sudo tar Czxvf /usr/local containerd-1.7.12-linux-amd64.tar.gz
+
+// download the systemd service file and set it up so that you can manage the service via systemd.
+wget https://raw.githubusercontent.com/containerd/containerd/main/containerd.service
+sudo mv containerd.service /usr/lib/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now containerd
+sudo systemctl status containerd
+
+// Create cluster with containerd
 sudo kk create cluster --with-kubernetes v1.25.3 --container-manager containerd
 ```
 
@@ -79,7 +95,7 @@ Get token
 sudo kubectl -n kubernetes-dashboard describe secret $(kubectl -n kubernetes-dashboard get secret | grep admin-user | awk '{print $1}')
 ```
 
-## 4. Create 3 nodes
+## 4. Create 3 nodes (HA mode)
 
 ```
 ssh-copy-id <ip node 1>
