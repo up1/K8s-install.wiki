@@ -26,6 +26,9 @@ apt install ipvsadm -y
 curl -sfL https://get-kk.kubesphere.io | VERSION=v3.0.13 sh -
 chmod u+x kk
 sudo cp kk /usr/local/bin
+
+// List of kubernetes
+kk version --show-supported-k8s
 ```
 
 ## 3. Create a cluster with single node (Master and Worker)
